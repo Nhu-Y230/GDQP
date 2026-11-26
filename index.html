@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trắc nghiệm Giáo dục quốc phòng và an ninh</title>
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--text:#1d2433;--muted:#6b7385;--line:#dfe3ec;--accent:#2f5fd0;--accent-t:#fff;
+--ok:#1b8a4b;--ok-bg:#e3f6ea;--bad:#c93232;--bad-bg:#fde8e8;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--card:#1b202b;--text:#e8ebf2;--muted:#9aa3b5;--line:#2c3342;--accent:#6f93f0;--accent-t:#0f1420;
+--ok:#4cc884;--ok-bg:#16301f;--bad:#f07575;--bad-bg:#3a1d1f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151c;--card:#1b202b;--text:#e8ebf2;--muted:#9aa3b5;--line:#2c3342;--accent:#6f93f0;--accent-t:#0f1420;
+--ok:#4cc884;--ok-bg:#16301f;--bad:#f07575;--bad-bg:#3a1d1f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);padding:10px 16px 8px;border-bottom:1px solid var(--line)}
+.hrow{display:flex;justify-content:space-between;align-items:center;max-width:720px;margin:0 auto;font-size:14px;color:var(--muted)}
+.hrow b{color:var(--text)}
+.bar{max-width:720px;margin:8px auto 0;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+main{max-width:720px;margin:0 auto;padding:16px 16px 110px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.qn{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px}
+.q{font-size:18px;font-weight:650;margin:0 0 16px;line-height:1.45}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);
+border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+.opt:active{transform:scale(.99)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--muted)}
+.opt.lock{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad .l{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{margin-top:6px;padding:12px 14px;border-radius:12px;font-weight:600;display:none}
+.fb.ok{display:block;background:var(--ok-bg);color:var(--ok)}
+.fb.bad{display:block;background:var(--bad-bg);color:var(--bad)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:none;justify-content:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+background:var(--bg);border-top:1px solid var(--line)}
+nav.show{display:flex}
+nav button{flex:1;max-width:340px;height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font-size:26px;cursor:pointer}
+nav button.next{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}
+nav button:disabled{opacity:.35;cursor:default}
+.res{text-align:center;padding:12px 0}
+.score{font-size:56px;font-weight:800;color:var(--accent);line-height:1.1}
+.res p{color:var(--muted);margin:6px 0 20px}
+.btn{display:block;width:100%;max-width:360px;margin:10px auto 0;padding:14px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-t);font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow"><span>Câu <b id="cur">1</b>/<span id="tot"></span></span><span>Đúng: <b id="sc">0</b> · Sai: <b id="wr">0</b></span></div>
+  <div class="bar"><i id="pg"></i></div>
+</header>
+<main id="app"></main>
+<nav id="nav">
+  <button id="prev" aria-label="Câu trước">←</button>
+  <button id="next" class="next" aria-label="Câu tiếp theo">→</button>
+</nav>
+<script>
+const DATA=[
+  // ===== Câu 1 =====
+  {
+    q: "Một trong những biện pháp chủ yếu trong xây dựng lực lượng vũ trang nhân dân là:",
+    o: [
+      "Từng bước giải quyết yêu cầu về vũ khí, trang bị kỹ thuật cho lực lượng vũ trang nhân dân.",  // A  <== ĐÁP ÁN ĐÚNG
+      "Từng bước giải quyết yêu cầu về vũ khí cho lực lượng vũ trang nhân dân.",  // B
+      "Từng bước đổi mới bổ sung đầy đủ vũ khí hiện đại cho lực lượng vũ trang nhân dân.",  // C
+      "Từng bước trang bị vũ khí, phương tiện hiện đại cho lực lượng vũ trang nhân dân.",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 2 =====
+  {
+    q: "Quan điểm của Đảng về chuẩn bị cho chiến tranh nhân dân bảo vệ Tổ quốc:",
+    o: [
+      "Chuẩn bị mọi mặt trên cả nước để đánh lâu dài.",  // A
+      "Chuẩn bị mọi mặt trên cả nước, cũng như từng khu vực để đủ sức đánh lâu dài.",  // B  <== ĐÁP ÁN ĐÚNG
+      "Chuẩn bị đầy đủ tiềm lực kinh tế, quân sự để đánh lâu dài.",  // C
+      "Chuẩn bị trên tất cả khu vực phòng thủ để đủ sức đánh lâu dài.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 3 =====
+  {
+    q: "Phòng chống chiến lược 'diễn biến hòa bình' của các thế lực thù địch là nội dung của:",
+    o: [
+      "Bảo vệ sức khỏe nhân dân",  // A
+      "Bảo vệ an ninh chính trị",  // B  <== ĐÁP ÁN ĐÚNG
+      "Bảo vệ chủ quyền biển đảo",  // C
+      "Bảo vệ môi trường",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 4 =====
+  {
+    q: "Lực lượng vũ trang nhân dân Việt Nam gồm:",
+    o: [
+      "Quân đội nhân dân, công an nhân dân, dân quân tự vệ.",  // A  <== ĐÁP ÁN ĐÚNG
+      "Bộ đội thường trực, lực lượng công an, dân quân tự vệ.",  // B
+      "Bộ đội chủ lực, bộ đội địa phương, dân quân tự vệ.",  // C
+      "Bộ đội chủ lực, công an nhân dân, bộ đội biên phòng.",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 5 =====
+  {
+    q: "Tính hiện đại trong chiến tranh nhân dân bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa được thể hiện ở:",
+    o: [
+      "Sử dụng vũ khí trang bị hiện đại để đánh bại kẻ thù có vũ khí hiện đại hơn.",  // A
+      "Sử dụng vũ khí trang bị hiện đại để tiến hành chiến tranh.",  // B
+      "Hiện đại về vũ khí, trang bị, tri thức và nghệ thuật quân sự.",  // C  <== ĐÁP ÁN ĐÚNG
+      "Kết hợp sử dụng vũ khí tương đối hiện đại với hiện đại để tiến hành chiến tranh.",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 6 =====
+  {
+    q: "Nội dung chủ yếu của việc kết hợp phát triển kinh tế, xã hội với tăng cường quốc phòng, an ninh và đối ngoại trong  phát triển các vùng lãnh thổ, các tỉnh, thành phố là:",
+    o: [
+      "Kết hợp quy hoạch phát triển các khu dân cư, khu công nghiệp với khu vực phòng thủ then chốt của vùng, của từng tỉnh, thành phố.",  // A
+      "Kết hợp trong xây dựng chiến lược, quy hoạch tổng thể phát triển kinh tế, xã hội với quốc phòng, an ninh của vùng, của từng tỉnh, thành phố.",  // B  <== ĐÁP ÁN ĐÚNG
+      "Kết hợp trong quy hoạch tổng thể và cụ thể đối với phát triển kinh tế và quốc phòng, an ninh của từng vùng, từng khu vực phòng thủ tỉnh, thành phố.",  // C
+      "Kết hợp trong quy hoạch xây dựng các khu kinh tế và khu vực phòng thủ của vùng và của từng tỉnh, thành phố.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 7 =====
+  {
+    q: "Phương hướng xây dựng lực lượng dự bị động viên là:",
+    o: [
+      "Luôn trong tư thế sẵn sàng chiến đấu.",  // A
+      "Có số lượng đông, chất lượng cao, sẵn sàng động viên khi cần thiết.",  // B
+      "Phối hợp chặt chẽ với lực lượng thường trực và dân quân tự vệ.",  // C
+      "Hùng hậu, huấn luyện và quản lý tốt, đảm bảo khi cần có thể động viên nhanh theo kế hoạch.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 8 =====
+  {
+    q: "Nguyên tắc Đảng lãnh đạo các lực lượng vũ trang nhân dân?",
+    o: [
+      "Tuyệt đối, thống nhất về mọi mặt.",  // A
+      "Tuyệt đối, trực tiếp về mọi mặt.",  // B  <== ĐÁP ÁN ĐÚNG
+      "Tuyệt đối và trực tiếp.",  // C
+      "Trực tiếp về mọi mặt.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 9 =====
+  {
+    q: "Tiến hành chiến tranh toàn diện phải kết hợp chặt chẽ giữa:",
+    o: [
+      "Thế trận chiến tranh với lực lượng chiến tranh.",  // A
+      "Chống địch tấn công bằng biện pháp phi vũ trang với bạo loạn lật đổ từ bên trong.",  // B
+      "Đấu tranh quân sự, chính trị, ngoại giao, kinh tế, văn hóa và tư tưởng.",  // C  <== ĐÁP ÁN ĐÚNG
+      "Chống bạo loạn lật đổ với các hoạt động phá hoại khác.",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 10 =====
+  {
+    q: "Tác động tích cực của quốc phòng, an ninh đối với kinh tế là:",
+    o: [
+      "Kinh tế quyết định đến việc cung cấp số lượng, chất lượng nguồn nhân lực cho quốc phòng, an ninh, qua đó quyết định đến tổ chức biên chế của lực lượng vũ trang.",  // A
+      "Hoạt động quốc phòng, an ninh tiêu tốn đáng kể một phần nguồn nhân lực, vật lực, tài chính của xã hội.",  // B
+      "Hoạt động quốc phòng, an ninh còn có thể dẫn đến huỷ hoại môi trường sinh thái, để lại hậu quả nặng nề cho kinh tế, nhất là khi chiến tranh xảy ra.",  // C
+      "Quốc phòng, an ninh vững mạnh sẽ tạo môi trường hoà bình, ổn định lâu dài, tạo điều kiện thuận lợi cho phát triển kinh tế, xã hội",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 11 =====
+  {
+    q: "Quan điểm “Kết hợp đấu tranh quân sự với bảo đảm an ninh chính trị, giữ gìn trật tự, an toàn xã hội…” có nghĩa là:",
+    o: [
+      "Vừa đánh giặc ngoài vừa dẹp thù trong.",  // A  <== ĐÁP ÁN ĐÚNG
+      "Vừa đánh giặc vừa trấn áp tội phạm.",  // B
+      "Vừa đánh giặc vừa giữ gìn hòa bình, ổn định cho đất nước.",  // C
+      "Vừa bảo đảm an ninh vừa giữ gìn trật tự an toàn xã hội.",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 12 =====
+  {
+    q: "Điền vào chỗ trống: “Kết hợp sức mạnh dân tộc với ...., phát huy tinh thần tự lực tự cường, tranh thủ sự giúp đỡ quốc tế, sự đồng tình, ủng hộ của nhân dân tiến bộ trên thế giới”.",
+    o: [
+      "Xu thế toàn cầu hóa.",  // A
+      "Sức mạnh quốc tế.",  // B
+      "Sức mạnh thời đại.",  // C  <== ĐÁP ÁN ĐÚNG
+      "Sức mạnh của dư luận quốc tế.",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 13 =====
+  {
+    q: "Quan điểm chỉ đạo xuyên suốt của Đảng về bảo vệ an ninh quốc gia là:",
+    o: [
+      "Chỉ tập trung vào quốc phòng",  // A
+      "Ưu tiên hội nhập quốc tế",  // B
+      "Kết hợp chặt chẽ giữa kinh tế và văn hóa",  // C
+      "Lấy bảo vệ an ninh quốc gia làm trọng tâm, gắn với phát triển kinh tế – xã hội",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 14 =====
+  {
+    q: "Một trong những mục tiêu của bảo vệ an ninh văn hóa là:",
+    o: [
+      "Giữ gìn và phát huy bản sắc văn hóa dân tộc",  // A  <== ĐÁP ÁN ĐÚNG
+      "Mở rộng giải trí tự do",  // B
+      "Phát triển văn hóa nước ngoài",  // C
+      "Xóa bỏ truyền thống văn hóa",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 15 =====
+  {
+    q: "Tiến hành chiến tranh nhân dân phải lấy lực lượng nào làm nòng cốt?",
+    o: [
+      "Lực lượng chủ lực.",  // A
+      "Lực lượng quân đội.",  // B
+      "Dân quân tự vệ và bộ đội địa phương.",  // C
+      "Lực lượng vũ trang nhân dân.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 16 =====
+  {
+    q: "Bảo vệ an ninh chính trị bao gồm:",
+    o: [
+      "Chỉ bảo vệ hệ thống chính trị",  // A
+      "Bảo vệ chế độ, Nhà nước, nhân dân và lợi ích quốc gia",  // B  <== ĐÁP ÁN ĐÚNG
+      "Chỉ bảo vệ lãnh thổ",  // C
+      "Chỉ bảo vệ lực lượng vũ trang",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 17 =====
+  {
+    q: "Theo quan điểm của Đảng, yếu tố quyết định thắng lợi trên chiến trường là:",
+    o: [
+      "Vũ khí.",  // A
+      "Tổ chức.",  // B
+      "Con người.",  // C  <== ĐÁP ÁN ĐÚNG
+      "Nghệ thuật quân sự.",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 18 =====
+  {
+    q: "Một trong các biện pháp cơ bản để bảo vệ an ninh kinh tế là:",
+    o: [
+      "Phát triển văn hóa",  // A
+      "Tăng thuế xuất khẩu",  // B
+      "Chống đầu cơ, buôn lậu, rửa tiền",  // C  <== ĐÁP ÁN ĐÚNG
+      "Tăng cường du lịch",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 19 =====
+  {
+    q: "Dân quân tự vệ Việt Nam thành lập ngày, tháng năm nào?",
+    o: [
+      "28/3/1930.",  // A
+      "28/3/1935.",  // B  <== ĐÁP ÁN ĐÚNG
+      "19/8/1945.",  // C
+      "30/4/1975.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 20 =====
+  {
+    q: "Tính chất của chiến tranh nhân dân bảo vệ Tổ quốc:",
+    o: [
+      "Là cuộc chiến tranh toàn dân, lấy lực lượng vũ trang làm nòng cốt.",  // A
+      "Là cuộc chiến tranh toàn dân, toàn diện, lấy lực lượng vũ trang làm nòng cốt.",  // B  <== ĐÁP ÁN ĐÚNG
+      "Là cuộc chiến tranh toàn diện lấy quân sự là quyết định.",  // C
+      "Là cuộc chiến tranh cách mạng chống các thế lực phản cách mạng.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 21 =====
+  {
+    q: "Bảo vệ an ninh kinh tế nhằm:",
+    o: [
+      "Phát triển du lịch bền vững",  // A
+      "Tăng đầu tư nước ngoài bằng mọi giá",  // B
+      "Đảm bảo ổn định nền kinh tế thị trường định hướng xã hội chủ nghĩa",  // C  <== ĐÁP ÁN ĐÚNG
+      "Tự do hóa hoàn toàn thương mại",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 22 =====
+  {
+    q: "Trong chiến tranh nhân dân bảo vệ Tổ quốc, phải kết hợp kháng chiến với xây dựng, vừa chiến đấu vừa sản xuất, vì?",
+    o: [
+      "Kẻ địch đẩy mạnh thủ đoạn kết hợp với lực lượng phản động nội địa.",  // A
+      "Kẻ địch sử dụng chiến tranh tâm lý.",  // B
+      "Nhằm xây dựng tốt nòng cốt của chiến tranh nhân dân Việt Nam.",  // C
+      "Đáp ứng nhu cầu bảo đảm cho chiến tranh và ổn định đời sống nhân dân.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 23 =====
+  {
+    q: "Một trong những biện pháp cơ bản bảo vệ an ninh chính trị là:",
+    o: [
+      "Hạn chế hội nhập quốc tế",  // A
+      "Phát triển công nghiệp chế tạo",  // B
+      "Giữ vững ổn định chính trị, phòng ngừa âm mưu phá hoại",  // C  <== ĐÁP ÁN ĐÚNG
+      "Tăng cường xuất khẩu",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 24 =====
+  {
+    q: "Quan điểm, nguyên tắc của Đảng về xây dụng lực lượng vũ trang là:",
+    o: [
+      "Lấy chất lượng là chính, lấy xây dựng chính trị làm cơ sở.",  // A  <== ĐÁP ÁN ĐÚNG
+      "Lấy số lượng là chính, lấy xây dựng chính trị làm cơ sở.",  // B
+      "Lấy chất lượng là chính, lấy xây dựng quân sự làm cơ sở.",  // C
+      "Lấy chất lượng là chính, lấy xây dựng kỹ năng chiến đấu làm cơ sở.",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 25 =====
+  {
+    q: "Trong chiến tranh nhân dân bảo vệ Tổ quốc phải kết hợp chặt chẽ giữa:",
+    o: [
+      "Chống quân xâm lược với chống bọn khủng bố.",  // A
+      "Chống địch tấn công từ bên ngoài với bạo loạn lật đổ từ bên trong.",  // B  <== ĐÁP ÁN ĐÚNG
+      "Chống bạo loạn với trấn áp bọn phản động.",  // C
+      "Chống bạo loạn lật đổ với các hoạt động phá hoại khác.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 26 =====
+  {
+    q: "Nội dung chủ yếu của chiến tranh nhân dân là:",
+    o: [
+      "Tổ chức thế trận toàn dân đánh giặc.",  // A
+      "Tổ chức thế trận đánh giặc của các lực lượng vũ trang nhân dân.",  // B
+      "Tổ chức thế trận chiến tranh nhân dân.",  // C  <== ĐÁP ÁN ĐÚNG
+      "Tổ chức thế trận phòng thủ của chiến tranh nhân dân.",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 27 =====
+  {
+    q: "Quan điểm thực hiện toàn dân đánh giặc trong chiến tranh nhân dân bảo vệ Tổ quốc có ý nghĩa:",
+    o: [
+      "Là điều kiện để phát huy cao nhất sức mạnh tổng hợp trong cuộc chiến tranh.",  // A  <== ĐÁP ÁN ĐÚNG
+      "Là điều kiện để thực hiện đánh giặc rộng khắp.",  // B
+      "Là điều kiện để phát huy cao nhất yếu tố con người trong chiến tranh.",  // C
+      "Là điều kiện để mỗi người dân được tham gia đánh giặc, giữ nước.",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 28 =====
+  {
+    q: "Một trong những nội dung của bảo vệ an ninh tư tưởng là:",
+    o: [
+      "Phát triển các nền văn hóa nước ngoài",  // A
+      "Tự do xuất bản không kiểm duyệt",  // B
+      "Chủ động đấu tranh chống luận điệu sai trái, phản động",  // C  <== ĐÁP ÁN ĐÚNG
+      "Ưu tiên phim ảnh giải trí",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 29 =====
+  {
+    q: "Lực lượng trong chiến tranh nhân dân bảo vệ Tổ quốc gồm:",
+    o: [
+      "Lực lượng vũ trang ba thứ quân.",  // A
+      "Là sự phối hợp giữa các lực lượng.",  // B
+      "Lực lượng vũ trang ba thứ quân kết hợp các lực lượng vũ trang khác.",  // C
+      "Lực lượng toàn dân lấy lực lượng vũ trang ba thứ quân làm nòng cốt.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 30 =====
+  {
+    q: "Bảo vệ an ninh quốc gia là sự nghiệp của:",
+    o: [
+      "Quốc hội",  // A
+      "Toàn dân, toàn Đảng, toàn quân",  // B  <== ĐÁP ÁN ĐÚNG
+      "Lực lượng công an",  // C
+      "Cơ quan nhà nước",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 31 =====
+  {
+    q: "Một trong những trách nhiệm của công dân trong bảo vệ an ninh quốc gia là:",
+    o: [
+      "Không quan tâm tới chính trị",  // A
+      "Chỉ cần tuân thủ pháp luật",  // B
+      "Tố giác hành vi xâm phạm an ninh quốc gia",  // C  <== ĐÁP ÁN ĐÚNG
+      "Không tham gia vào các hoạt động chính trị",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 32 =====
+  {
+    q: "Quốc phòng là công việc giữ nước của một quốc gia, nhằm mục đích:",
+    o: [
+      "Giữ vững hòa bình, đẩy lùi, ngăn chặn các hoạt động gây chiến của kẻ thù và sẵn sàng đánh thắng chiến tranh xâm lược dưới mọi hình thức, quy mô.",  // A  <== ĐÁP ÁN ĐÚNG
+      "Bảo vệ Tổ quốc, bảo vệ tính mạng và tài sản của nhân dân, bảo vệ thành quả cách mạng.",  // B
+      "Bảo vệ chế độ xã hội chủ nghĩa, bảo vệ lợi ích của giai cấp công nhân và nhân dân lao động.",  // C
+      "Bảo vệ chính quyền, chống lại mọi âm mưu thủ đoạn chống phá của chủ nghĩa đế quốc và các thế lực phản động.",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 33 =====
+  {
+    q: "Biện pháp để tiến hành chiến tranh toàn diện, kết hợp chặt chẽ giữa các mặt trận là:",
+    o: [
+      "Xác định đây là cuộc chiến tranh chính nghĩa, tự vệ cách mạng của Việt Nam.",  // A
+      "Tăng cường giáo dục quốc phòng và an ninh cho toàn dân.",  // B
+      "Xác định đúng đối tượng tác chiến của chiến tranh nhân dân Việt Nam.",  // C
+      "Đảng phải có đường lối chiến lược, sách lược đúng, tạo thế và lực cho từng mặt trận đấu tranh.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 34 =====
+  {
+    q: "Trong kháng chiến chống Mỹ, Đảng đã đề ra chủ trương: “Trong xây dựng kinh tế, phải thấu suốt nhiệm vụ phục vụ quốc phòng, cũng như trong củng cố quốc phòng phải khéo sắp xếp cho ăn khớp với công cuộc xây dựng kinh tế”, chủ trương đó được triển khai thực hiện:",
+    o: [
+      "Trên phạm vi cả nước.",  // A
+      "Ở miền Nam.",  // B
+      "Ở miền Trung.",  // C
+      "Ở miền Bắc.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 35 =====
+  {
+    q: "Lực lượng vũ trang ba thứ quân gồm:",
+    o: [
+      "Dân quân tự vệ, cảnh sát biển, bộ đội chủ lực.",  // A
+      "Bộ đội chủ lực, du kích, bộ đội hải quân.",  // B
+      "Bộ đội địa phương, dân quân tự vệ, hải quan.",  // C
+      "Bộ đội chủ lực, bộ đội địa phương, dân quân tự vệ",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 36 =====
+  {
+    q: "Nhiệm vụ chủ yếu của lực lượng vũ trang nhân dân là:",
+    o: [
+      "Chiến đấu giành và giữ độc lập, chủ quyền thống nhất và toàn vẹn lãnh thổ của Tổ quốc.",  // A  <== ĐÁP ÁN ĐÚNG
+      "Tổ chức lực lượng chiến tranh nhân dân và thế trận chiến tranh nhân dân.",  // B
+      "Phối hợp chặt chẽ chống quân địch tấn công từ bên ngoài vào và bạo loạn lật đổ từ bên trong.",  // C
+      "Tổ chức lực lượng quần chúng rộng rãi, xây dựng nền quốc phòng toàn dân, an ninh nhân dân.",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 37 =====
+  {
+    q: "Kết hợp phát triển kinh tế, xã hội với tăng cường quốc phòng, an ninh và đối ngoại trong bưu chính viễn thông cần phải:",
+    o: [
+      "Kết hợp chặt chẽ giữa ngành bưu điện quốc gia với các ngành khác.",  // A
+      "Kết hợp chặt chẽ giữa phát triển các kênh thông tin quốc gia với các kênh liên lạc quốc tế.",  // B
+      "Kết hợp giữa ngành bưu điện quốc gia với ngành công nghiệp điện tử.",  // C
+      "Kết hợp giữa các ngành bưu điện quốc gia với ngành thông tin quân đội, công an.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 38 =====
+  {
+    q: "Nội dung thể hiện vai trò của kinh tế quyết định đến quốc phòng, an ninh là:",
+    o: [
+      "Quyết định việc tổ chức bố trí lực lượng, cơ sở vật chất kỹ thuật cho quân đội, công an.",  // A
+      "Quyết định đến việc cung cấp số lượng, chất lượng nguồn nhân lực cho quốc phòng, an ninh.",  // B  <== ĐÁP ÁN ĐÚNG
+      "Bảo đảm đầy đủ cơ sở vật chất kỹ thuật cho mọi hoạt động của lực lượng vũ trang.",  // C
+      "Cung cấp cơ sở vật chất, vũ khí trang bị chiến đấu cho lực lượng vũ trang nhân dân.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 39 =====
+  {
+    q: "Pháp luật Việt Nam quy định bảo vệ an ninh quốc gia là:",
+    o: [
+      "Nghĩa vụ và quyền lợi của mọi công dân",  // A  <== ĐÁP ÁN ĐÚNG
+      "Nghĩa vụ của lực lượng công an",  // B
+      "Trách nhiệm của chính phủ",  // C
+      "Trách nhiệm của Quốc hội",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 40 =====
+  {
+    q: "Trong chiến tranh nhân dân bảo vệ Tổ quốc, thế trận của chiến tranh được triển khai:",
+    o: [
+      "Bố trí rộng khắp, có trọng tâm, trọng điểm, không dàn trải.",  // A
+      "Bố trí rộng trên từng địa phương, tập trung ở các địa bàn trọng điểm.",  // B
+      "Bố trí sâu, rộng, tập trung ở khu vực kinh tế, xã hội chủ yếu.",  // C
+      "Bố trí rộng trên cả nước nhưng phải có trọng tâm, trọng điểm.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 41 =====
+  {
+    q: "Chính sách pháp luật của Nhà nước về bảo vệ an ninh quốc gia nhằm:",
+    o: [
+      "Tăng cường giao thương quốc tế",  // A
+      "Phát triển kinh tế thị trường",  // B
+      "Tập trung nguồn lực cho đô thị hóa",  // C
+      "Đảm bảo quyền con người, quyền công dân và lợi ích quốc gia",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 42 =====
+  {
+    q: "Một trong những quan điểm cơ bản của Đảng về bảo vệ an ninh quốc gia là:",
+    o: [
+      "Chỉ sử dụng biện pháp quân sự",  // A
+      "Phó mặc cho lực lượng chuyên trách",  // B
+      "Chỉ phản ứng khi có sự cố",  // C
+      "Chủ động phòng ngừa từ sớm, từ xa",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 43 =====
+  {
+    q: "Tìm câu trả lời SAI: Đặc điểm của việc xây dựng lực lượng vũ trang nhân dân ta hiện nay?",
+    o: [
+      "Là yêu cầu để thực hiện hai nhiệm vụ chiến lược của cách mạng.",  // A
+      "Bảo vệ sự nghiệp đổi mới, sự nghiệp công nghiệp hóa, hiện đại hóa đất nước.",  // B
+      "Tiếp tục phát triển nền văn hóa tiên tiến đậm đà bản sắc dân tộc.",  // C  <== ĐÁP ÁN ĐÚNG
+      "Thực trạng của lực lượng vũ trang.",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 44 =====
+  {
+    q: "Nhiệm vụ hàng đầu trong bảo vệ an ninh tư tưởng là:",
+    o: [
+      "Tự do tôn giáo",  // A
+      "Khuyến khích đa nguyên tư tưởng",  // B
+      "Giữ vững nền tảng tư tưởng của Đảng",  // C  <== ĐÁP ÁN ĐÚNG
+      "Mở rộng tự do ngôn luận",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 45 =====
+  {
+    q: "Bảo vệ an ninh văn hóa là nhiệm vụ:",
+    o: [
+      "Chỉ của cơ quan văn hóa",  // A
+      "Của chính quyền địa phương",  // B
+      "Của toàn dân và toàn hệ thống chính trị",  // C  <== ĐÁP ÁN ĐÚNG
+      "Của ngành giáo dục",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 46 =====
+  {
+    q: "Cội nguồn của lực lượng vũ trang nhân dân Việt Nam là:",
+    o: [
+      "Đội Tự vệ Đỏ.",  // A
+      "Quân đội nhà nghề.",  // B
+      "Nghĩa quân của các cuộc khởi nghĩa Bắc Sơn, Nam Kỳ, Ba Tơ…",  // C
+      "Con em của nhân dân.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 47 =====
+  {
+    q: "Phương hướng xây dựng lực lượng vũ trang nhân dân Việt Nam hiện nay là:",
+    o: [
+      "Chính quy, nhà nghề, từng bước hiện đại.",  // A
+      "Cách mạng, chính quy, tinh nhuệ, từng bước hiện đại, một số quân chủng, binh chủng, lực lượng tiến thẳng lên hiện đại.",  // B  <== ĐÁP ÁN ĐÚNG
+      "Tinh nhuệ, chính quy, nhà nghề, từng bước hiện đại.",  // C
+      "Tinh nhuệ, nhà nghề, hiện đại.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 48 =====
+  {
+    q: "Lực lượng toàn dân trong chiến tranh nhân dân được tổ chức chặt chẽ thành các lực lượng nào?",
+    o: [
+      "Lực lượng vũ trang ba thứ quân.",  // A
+      "Lực lượng vũ trang nhân dân.",  // B
+      "Lực lượng quần chúng rộng rãi .",  // C
+      "Lực lượng quần chúng rộng rãi và lực lượng quân sự.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 49 =====
+  {
+    q: "Sự phối hợp giữa hoạt động đối ngoại với kinh tế, quốc phòng, an ninh là:",
+    o: [
+      "Nội dung để hội nhập kinh tế quốc tế trong thời kỳ mới.",  // A
+      "Nội dung cơ bản của chủ trương đối ngoại trong thời kỳ mới.",  // B  <== ĐÁP ÁN ĐÚNG
+      "Sự phối hợp một cách toàn diện phù hợp với xu thế toàn cầu hóa.",  // C
+      "Sự phối hợp chặt chẽ, đồng bộ của đất nước trong thời kỳ hội nhập quốc tế.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 50 =====
+  {
+    q: "Phương hướng xây dựng lực lượng dự bị động viên phải:",
+    o: [
+      "Có số lượng đông, chất lượng cao, sẵn sàng động viên khi cần thiết.",  // A
+      "Có lực lượng hùng hậu, huấn luyện và quản lý tốt, đảm bảo khi cần động viên nhanh theo kế hoạch.",  // B  <== ĐÁP ÁN ĐÚNG
+      "Luôn trong tư thế sẵn sàng chiến đấu.",  // C
+      "Phối hợp chặt chẽ với lực lượng thường trực và dân quân tự vệ.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 51 =====
+  {
+    q: "Điền từ còn thiếu vào chỗ trống: “Lực lượng vũ trang nhân dân là …... (1) …….và ……..(2)……do Đảng cộng sản Việt Nam lãnh đạo, Nhà nước Cộng hòa Xã hội Chủ nghĩa Việt Nam quản lý”.",
+    o: [
+      "Lực lượng vũ trang (1); bán vũ trang (2).",  // A  <== ĐÁP ÁN ĐÚNG
+      "Tiềm lực quốc phòng (1); thế trận quốc phòng (2).",  // B
+      "Tổ chức vũ trang (1); bán vũ trang (2).",  // C
+      "Tiềm lực vũ trang (1); tiềm lực bán vũ trang (2).",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 52 =====
+  {
+    q: "Mục tiêu hàng đầu trong bảo vệ an ninh chính trị là gì?",
+    o: [
+      "Phát triển kinh tế địa phương",  // A
+      "Bảo vệ độc lập, chủ quyền, toàn vẹn lãnh thổ",  // B  <== ĐÁP ÁN ĐÚNG
+      "Bảo vệ tài nguyên thiên nhiên",  // C
+      "Nâng cao trình độ văn hóa xã hội",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 53 =====
+  {
+    q: "Chọn từ thích hợp điền vào chỗ còn thiếu trong câu sau: “Xây dựng lực lượng vũ trang nhân dân phải đảm bảo luôn trong tư thế ....”.",
+    o: [
+      "Hành quân chiến đấu.",  // A
+      "Sẵn sàng chiến thắng.",  // B
+      "Chiến đấu kiên cường.",  // C
+      "Sẵn sàng chiến đấu.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 54 =====
+  {
+    q: "Một trong các nhiệm vụ của bảo vệ an ninh chính trị là:",
+    o: [
+      "Bảo vệ chế độ xã hội chủ nghĩa và Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam",  // A  <== ĐÁP ÁN ĐÚNG
+      "Tăng cường du lịch",  // B
+      "Phát triển công nghiệp nặng",  // C
+      "Giảm chi quốc phòng",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 55 =====
+  {
+    q: "Kinh tế và quốc phòng, an ninh có mối quan hệ, tác động qua lại lẫn nhau, trong đó:",
+    o: [
+      "Kinh tế quyết định đến quốc phòng, an ninh.",  // A  <== ĐÁP ÁN ĐÚNG
+      "Kinh tế tác động tích cực đến quốc phòng, an ninh.",  // B
+      "Quốc phòng, an ninh không phụ thuộc vào kinh tế.",  // C
+      "Quốc phòng an ninh dựa vào sự phát triển kinh tế.",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 56 =====
+  {
+    q: "An ninh của một quốc gia là:",
+    o: [
+      "Trạng thái đất nước ổn định an toàn, không có dấu hiệu nguy hiểm để đe dọa sự tồn tại và phát triển bình thường của cá nhân, của tổ chức, của toàn xã hội.",  // A  <== ĐÁP ÁN ĐÚNG
+      "Trạng thái đất nước ổn định, bình yên, tính mạng và tài sản nhân dân được bảo vệ, xã hội không ngừng phát triển.",  // B
+      "Trạng thái đất nước thanh bình, xã hội có trật tự kỷ cương, mọi người được an toàn, xã hội tồn tại và phát triển.",  // C
+      "Trạng thái đất nước an toàn, xã hội trật tự không bị rối loạn, mọi người được sống bình yên, xã hội tồn tại và phát triển.",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 57 =====
+  {
+    q: "Quân đội nhân dân Việt Nam thành lập ngày, tháng, năm nào?",
+    o: [
+      "19/8/1945.",  // A
+      "22/12/1944 .",  // B  <== ĐÁP ÁN ĐÚNG
+      "20/12/1960.",  // C
+      "22/12/1945.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 58 =====
+  {
+    q: "Quan điểm cơ bản của Đảng trong xây dựng lực lượng vũ trang nhân dân: Lấy xây dựng về … làm cơ sở.",
+    o: [
+      "Quân sự.",  // A
+      "Nghệ thuật quân sự.",  // B
+      "Chính trị.",  // C  <== ĐÁP ÁN ĐÚNG
+      "Hậu cần, tài chính.",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 59 =====
+  {
+    q: "Công an nhân dân Việt Nam thành lập ngày, tháng, năm nào?",
+    o: [
+      "19/8/1944.",  // A
+      "22/12/1945.",  // B
+      "19/08/1945 .",  // C  <== ĐÁP ÁN ĐÚNG
+      "20/12/1960.",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 60 =====
+  {
+    q: "Kết hợp phát triển kinh tế, xã hội với tăng cường quốc phòng, an ninh và đối ngoại trong giao thông vận tải cần phải:",
+    o: [
+      "Tính đến khả năng bảo vệ khi địch đánh phá.",  // A
+      "Tính đến khả năng bảo đảm cho vận tải quân sự.",  // B
+      "Tính đến cả nhu cầu hoạt động thời bình và thời chiến.",  // C  <== ĐÁP ÁN ĐÚNG
+      "Tính đến khả năng cơ động cho phương tiện xe quân sự.",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 61 =====
+  {
+    q: "Tổ chức vũ trang đầu tiên, được coi tiền thân của lực lượng vũ trang nhân dân Việt Nam.",
+    o: [
+      "Du kích Ba Tơ.",  // A
+      "Du kích Bắc Sơn.",  // B
+      "Đội Tự vệ đỏ.",  // C  <== ĐÁP ÁN ĐÚNG
+      "Cứu quốc quân.",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 62 =====
+  {
+    q: "Kết hợp phát triển kinh tế, xã hội với tăng cường quốc phòng, an ninh và đối ngoại ở nước ta hiện nay là:",
+    o: [
+      "Hoạt động tích cực, chủ động của Nhà nước và nhân dân trong việc gắn kết chặt chẽ hoạt động kinh tế, xã hội; quốc phòng, an ninh và đối ngoại trong một chỉnh thể thống nhất.",  // A  <== ĐÁP ÁN ĐÚNG
+      "Hoạt động của toàn dân dưới sự lãnh đạo của Đảng thực hiện thống nhất các hoạt động kinh tế, xã hội, quốc phòng và an ninh.",  // B
+      "Hoạt động tích cực của toàn Đảng, toàn quân và toàn dân thực hiện trên phạm vi cả nước gắn kết các hoạt động lại với nhau.",  // C
+      "Hoạt động một cách chủ động của nhà nước điều hành thực hiện thống nhất, chặt chẽ các hoạt động kinh tế, xã hội, quốc phòng ,an ninh trên phạm vi cả nước.",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 63 =====
+  {
+    q: "Một trong những nội dung bảo vệ an ninh kinh tế là:",
+    o: [
+      "Khuyến khích xuất khẩu nông sản",  // A
+      "Đảm bảo an ninh năng lượng, tài chính và thông tin",  // B  <== ĐÁP ÁN ĐÚNG
+      "Phát triển văn hóa nghệ thuật",  // C
+      "Xây dựng đô thị thông minh",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 64 =====
+  {
+    q: "Xây dựng lực lượng vũ trang nhân dân phải đảm bảo luôn trong tư thế sẵn sàng chiến đấu vì:",
+    o: [
+      "Đó là chức năng, nhiệm vụ cơ bản, thường xuyên của lực lượng vũ trang nhân dân.",  // A  <== ĐÁP ÁN ĐÚNG
+      "Đó là yêu cầu của sự nghiệp cách mạng hiện nay.",  // B
+      "Đó là nhiệm vụ chủ yếu của lực lượng vũ trang nhân dân.",  // C
+      "Ngày nay kẻ địch đang luôn tìm cách phá hoại ta.",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 65 =====
+  {
+    q: "Kế sách của ông cha ta đã thể hiện kết hợp kinh tế với quốc phòng và an ninh:",
+    o: [
+      "Ngụ binh ư nông.",  // A  <== ĐÁP ÁN ĐÚNG
+      "Ngụ nông ư binh.",  // B
+      "Nông binh cư ngụ.",  // C
+      "Ngụ binh công nông.",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 66 =====
+  {
+    q: "Chủ trương của Đảng kết hợp kinh tế với quốc phòng, an ninh trong kháng chiến chống Pháp là:",
+    o: [
+      "Tiến hành chiến tranh vừa củng cố địa phương.",  // A
+      "Vừa kháng chiến vừa kiến quốc.",  // B  <== ĐÁP ÁN ĐÚNG
+      "Tăng gia sản xuất vừa thực hiện tiết kiệm.",  // C
+      "Vừa xây dựng làng kháng chiến vừa sản xuất.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 67 =====
+  {
+    q: "Giải pháp thực hiện kết hợp phát triển kinh tế, xã hội với tăng cường quốc phòng, an ninh và đối ngoại là:",
+    o: [
+      "Mở rộng quan hệ đối ngoại, hợp tác quốc tế về kinh tế, chính trị, văn hóa, khoa học, quốc phòng, an ninh.",  // A
+      "Tổ chức biên chế và bố trí lực lượng vũ trang phải phù hợp với điều kiện kinh tế và yêu cầu bảo vệ Tổ quốc.",  // B
+      "Xây dựng chiến lược tổng thể kết hợp phát triển kinh tế, xã hội với tăng cường quốc phòng, an ninh và đối ngoại trong thời kỳ mới.",  // C  <== ĐÁP ÁN ĐÚNG
+      "Coi trọng giáo dục bồi dưỡng nhân lực, đào tạo nhân tài của đất nước, đáp ứng yêu cầu xây dựng phát triển kinh tế, xã hội.",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 68 =====
+  {
+    q: "Trong bảo vệ an ninh văn hóa – tư tưởng, cần chú trọng:",
+    o: [
+      "Đấu tranh chống các quan điểm sai trái, thù địch",  // A  <== ĐÁP ÁN ĐÚNG
+      "Mở rộng tự do tuyệt đối về ngôn luận",  // B
+      "Khuyến khích mọi luồng tư tưởng",  // C
+      "Tập trung vào giáo dục thể chất",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 69 =====
+  {
+    q: "Trường hợp nào sau đây chỉ lực lượng vũ trang ba thứ quân?",
+    o: [
+      "Bộ đội địa phương, dân quân tự vệ, thanh niên xung phong.",  // A
+      "Quân đội, công an, dân quân tự vệ.",  // B
+      "Quân thường trực, quân dự bị, lực lượng dân phòng.",  // C
+      "Bộ đội chủ lực, bộ đội địa phương, dân quân tự vệ.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 70 =====
+  {
+    q: "Mặt trận có ý nghĩa quyết định thắng lợi trong chiến tranh nhân dân Việt Nam là:",
+    o: [
+      "Mặt trận ngoại giao.",  // A
+      "Mặt trận chính trị.",  // B
+      "Mặt trận quân sự.",  // C  <== ĐÁP ÁN ĐÚNG
+      "Mặt trận kinh tế.",  // D
+    ],
+    a: 2  // C
+  },
+  // ===== Câu 71 =====
+  {
+    q: "Kết hợp phát triển kinh tế xã hội với tăng cường quốc phòng, an ninh đối với vùng núi biên giới là cực kỳ quan trọng, vì:",
+    o: [
+      "Vùng dân cư còn nhiều khó khăn về kinh tế, xã hội.",  // A
+      "Vùng trọng điểm của chiến lược “Diễn biến hòa bình”.",  // B
+      "Vùng hậu phương chiến lược của cả nước nếu chiến tranh xảy ra.",  // C
+      "Vùng có tầm quan trọng đặc biệt trong chiến lược phòng thủ bảo vệ Tổ quốc.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 72 =====
+  {
+    q: "Nội dung cần tập trung kết hợp phát triển kinh tế, xã hội với tăng cường quốc phòng, an ninh ở vùng biển, đảo là:",
+    o: [
+      "Phát triển các loại hình dịch vụ trên biển, đảo, tạo điều kiện cho dân bám trụ, sinh sống, làm ăn.",  // A
+      "Có cơ chế chính sách thỏa đáng để động viên ngư dân đầu tư tàu thuyền đánh bắt xa bờ.",  // B
+      "Phát triển các tập thể, các đội tàu thuyền đánh cá để có điều kiện xây dựng, phát triển lực lượng dân quân trên biển.",  // C
+      "Có cơ chế chính sách thỏa đáng để ngư dân yên tâm bám biển, xây dựng hậu phương và các trận địa phòng thủ trên biển, đảo.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 73 =====
+  {
+    q: "Kết hợp phát triển kinh tế, xã hội với tăng cường quốc phòng, an ninh và đối ngoại trong công nghiệp sẽ làm cơ sở cho:",
+    o: [
+      "Phát triển ngành sản xuất vũ khí.",  // A
+      "Phát triển công nghiệp quốc phòng.",  // B  <== ĐÁP ÁN ĐÚNG
+      "Phát triển sản xuất trang bị quốc phòng.",  // C
+      "Phát triển sản xuất thiết bị quốc phòng.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 74 =====
+  {
+    q: "Nội dung kết hợp phát triển kinh tế, xã hội với tăng cường quốc phòng, an ninh và đối ngoại trong công nghiệp là:",
+    o: [
+      "Kết hợp ngay từ khi thực hiện xây dựng các khu công nghiệp tập trung, khu chế xuất.",  // A
+      "Kết hợp ngay từ khâu quy hoạch, bố trí các khu công nghiệp, khu chế xuất tập trung.",  // B  <== ĐÁP ÁN ĐÚNG
+      "Kết hợp ngay từ khâu quy hoạch bố trí các đơn vị kinh tế của ngành công nghiệp.",  // C
+      "Kết hợp ngay trong quy hoạch công nghiệp quốc phòng và xây dựng khu vực phòng thủ.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 75 =====
+  {
+    q: "“…Tranh thủ sự giúp đỡ quốc tế, sự đồng tình ủng hộ của nhân dân tiến bộ trên thế giới” thể hiện tinh thần quan điểm nào của Đảng trong chiến tranh nhân dân?",
+    o: [
+      "Quan điểm phát huy sức mạnh thời đại.",  // A  <== ĐÁP ÁN ĐÚNG
+      "Quan điểm ngoại giao của Đảng.",  // B
+      "Quan điểm đoàn kết Quốc tế.",  // C
+      "Quan điểm tự lực tự cường.",  // D
+    ],
+    a: 0  // A
+  },
+  // ===== Câu 76 =====
+  {
+    q: "Trong tình hình mới, bảo vệ an ninh quốc gia cần kết hợp chặt chẽ với:",
+    o: [
+      "Giáo dục thể thao",  // A
+      "Du lịch và thương mại",  // B
+      "Hội nhập văn hóa",  // C
+      "Phát triển kinh tế - xã hội và quốc phòng",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 77 =====
+  {
+    q: "Mục đính của chiến tranh nhân dân là để:",
+    o: [
+      "Tiêu hao, tiêu diệt kẻ thù.",  // A
+      "Bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa.",  // B  <== ĐÁP ÁN ĐÚNG
+      "Đánh bại kẻ thù xâm lược.",  // C
+      "Bảo vệ độc lập chủ quyền lãnh thổ.",  // D
+    ],
+    a: 1  // B
+  },
+  // ===== Câu 78 =====
+  {
+    q: "Trong lĩnh vực y tế, việc kết hợp phát triển kinh tế, xã hội với tăng cường quốc phòng, an ninh và đối ngoại cần thực hiện:",
+    o: [
+      "Xây dựng mô hình nghiên cứu và ứng dụng khoa học chung cho cả quân và dân y.",  // A
+      "Tổ chức cho tất cả các cơ sở quân y thực hiện việc khám, chữa bệnh rộng rãi cho nhân dân.",  // B
+      "Tổ chức các đội y tế quân dân y ở cơ sở để phục vụ nhân dân khám, chữa bệnh.",  // C
+      "Xây dựng mô hình quân dân y kết hợp trên các địa bàn, đặc biệt là ở miền núi, biên giới, hải đảo.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 79 =====
+  {
+    q: "Quan điểm, nguyên tắc cơ bản trong xây dựng lực lượng vũ trang nhân dân ta hiện nay:",
+    o: [
+      "Xây dựng lực lượng vũ trang nhân dân lấy chất lượng là chính, lấy xây dựng về chính trị làm cơ sở.",  // A
+      "Tăng cường sự lãnh đạo của Đảng đối với lực lượng vũ trang nhân dân.",  // B
+      "Tự lực, tự cường xây dựng lực lượng vũ trang nhân dân và bảo đảm lực lượng vũ trang luôn trong tư thế sẵn sàng chiến đấu.",  // C
+      "Tất cả đều đúng.",  // D  <== ĐÁP ÁN ĐÚNG
+    ],
+    a: 3  // D
+  },
+  // ===== Câu 80 =====
+  {
+    q: "Kết hợp phát triển kinh tế, xã hội với tăng cường quốc phòng, an ninh và đối ngoại trong khoa học, công nghệ và giáo dục cần phải:",
+    o: [
+      "Phối hợp chặt chẽ, có hiệu quả nghiên cứu các đề tài khoa học quân sự với các dự án công nghệ và sản xuất các sản phẩm cho xã hội.",  // A
+      "Thực hiện tốt phát triển khoa học công nghệ với khoa học giáo dục quốc phòng và an ninh một cách hợp lý, cân đối và hài hòa.",  // B
+      "Phối kết hợp chặt chẽ và toàn diện hoạt động giữa các ngành khoa học và công nghệ then chốt của cả nước với các ngành khoa học của quốc phòng, an ninh.",  // C  <== ĐÁP ÁN ĐÚNG
+      "Thực hiện tốt chính sách ưu tiên cho cải cách, đổi mới cơ chế phát triển khoa học và nghệ thuật quân sự.",  // D
+    ],
+    a: 2  // C
+  }
+];
+const KEY="gdqpan-quiz-v1";
+let order=DATA.map((_,i)=>i), idx=0, ans={}, navMode={}, timer=null;
+const $=id=>document.getElementById(id);
+const L="ABCD";
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify({order,idx,ans}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&Array.isArray(s.order)&&s.order.every(i=>DATA[i])){order=s.order;idx=Math.min(s.idx||0,order.length);ans=s.ans||{};}}catch(e){}}
+function stats(){let ok=0,bad=0;order.forEach(i=>{if(ans[i]!=null){ans[i]===DATA[i].a?ok++:bad++}});return{ok,bad}}
+
+function render(){
+  clearTimeout(timer);
+  $("tot").textContent=order.length;
+  const {ok,bad}=stats();
+  $("sc").textContent=ok;$("wr").textContent=bad;
+  if(idx>=order.length){return result(ok,bad)}
+  const qi=order[idx],d=DATA[qi],a=ans[qi],done=a!=null;
+  $("cur").textContent=idx+1;
+  $("pg").style.width=(idx/order.length*100)+"%";
+  const app=$("app");
+  app.innerHTML="";
+  const card=document.createElement("div");card.className="card";
+  card.innerHTML='<div class="qn">Câu '+(idx+1)+'</div>';
+  const q=document.createElement("p");q.className="q";q.textContent=d.q;card.appendChild(q);
+  d.o.forEach((t,k)=>{
+    const b=document.createElement("button");b.type="button";b.className="opt";
+    b.innerHTML='<span class="l">'+L[k]+'</span><span></span>';
+    b.lastChild.textContent=t;
+    if(done){b.classList.add("lock");
+      if(k===d.a)b.classList.add("ok");else if(k===a)b.classList.add("bad");}
+    b.onclick=()=>choose(k);
+    card.appendChild(b);
+  });
+  const fb=document.createElement("div");fb.className="fb";fb.id="fb";card.appendChild(fb);
+  app.appendChild(card);
+  if(done)feedback(a===d.a,d);
+  // nav: hiện sau khi đã trả lời (đúng hay sai)
+  const show=done;
+  $("nav").classList.toggle("show",show);
+  $("prev").disabled=idx===0;
+  window.scrollTo(0,0);
+}
+function feedback(correct,d){
+  const fb=$("fb");
+  fb.className="fb "+(correct?"ok":"bad");
+  fb.textContent=correct?"✓ Chính xác!":"✗ Sai rồi. Đáp án đúng: "+L[d.a];
+}
+function choose(k){
+  const qi=order[idx];
+  if(ans[qi]!=null)return;
+  ans[qi]=k;save();
+  const d=DATA[qi],correct=k===d.a;
+  const {ok,bad}=stats();$("sc").textContent=ok;$("wr").textContent=bad;
+  [...document.querySelectorAll(".opt")].forEach((b,i)=>{
+    b.classList.add("lock");
+    if(i===d.a)b.classList.add("ok");else if(i===k)b.classList.add("bad");
+  });
+  feedback(correct,d);
+  $("nav").classList.add("show");
+}
+function go(dir){
+  const qi=order[idx];
+  idx=Math.max(0,Math.min(order.length,idx+dir));
+  if(dir!==0&&idx<order.length)navMode[order[idx]]=true;
+  save();render();
+}
+function result(ok,bad){
+  $("nav").classList.remove("show");
+  $("pg").style.width="100%";
+  $("cur").textContent=order.length;
+  const app=$("app");
+  const pct=Math.round(ok/order.length*100);
+  app.innerHTML='<div class="card res"><div class="qn">Kết quả</div><div class="score">'+ok+'/'+order.length+'</div>'+
+   '<p>Đúng '+pct+'% · Sai '+bad+' câu</p></div>';
+  const card=app.firstChild;
+  if(bad>0){const b=document.createElement("button");b.className="btn";b.textContent="Làm lại "+bad+" câu sai";
+    b.onclick=()=>{const wrong=order.filter(i=>ans[i]!==DATA[i].a);order=wrong;idx=0;ans={};navMode={};save();render()};card.appendChild(b);}
+  const r=document.createElement("button");r.className="btn alt";r.textContent="Làm lại từ đầu";
+  r.onclick=()=>{order=DATA.map((_,i)=>i);idx=0;ans={};navMode={};save();render()};card.appendChild(r);
+}
+$("prev").onclick=()=>go(-1);
+$("next").onclick=()=>go(1);
+document.addEventListener("keydown",e=>{
+  if(!$("nav").classList.contains("show"))return;
+  if(e.key==="ArrowLeft"&&idx>0)go(-1);
+  if(e.key==="ArrowRight")go(1);
+});
+load();render();
+</script>
+</body>
+</html>
